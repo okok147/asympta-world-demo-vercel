@@ -1,0 +1,668 @@
+.asympta-intent-shell {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, calc(env(safe-area-inset-bottom) + 10px));
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  width: min(680px, calc(100vw - 28px));
+  max-height: calc(100svh - 28px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  font-family: var(--font-sans, ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif);
+}
+
+.asympta-information-journey {
+  width: calc(100% - 22px);
+  margin: 0 auto 8px;
+  padding: 8px 12px 7px;
+  color: #49433a;
+  background:
+    linear-gradient(105deg, rgba(255, 255, 255, 0.24), transparent 42%),
+    rgba(248, 244, 234, 0.94);
+  border: 1px solid rgba(76, 94, 86, 0.11);
+  border-radius: 15px;
+  box-shadow: 0 7px 24px rgba(70, 60, 45, 0.08);
+  backdrop-filter: blur(15px) saturate(0.86);
+  -webkit-backdrop-filter: blur(15px) saturate(0.86);
+  pointer-events: none;
+}
+
+.asympta-information-journey > header {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.asympta-information-journey > header > span {
+  flex: 0 0 auto;
+  color: rgba(65, 77, 70, 0.56);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.asympta-information-journey > header > strong {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(61, 61, 54, 0.76);
+  font-size: 10px;
+  font-weight: 580;
+  line-height: 1.3;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.asympta-information-journey__route {
+  position: relative;
+  height: 36px;
+  margin-top: 3px;
+}
+
+.asympta-information-journey__route > svg {
+  position: absolute;
+  top: 1px;
+  left: 40px;
+  width: calc(100% - 80px);
+  height: 25px;
+  overflow: visible;
+}
+
+.asympta-information-journey__route > svg path {
+  fill: none;
+  stroke: rgba(72, 106, 105, 0.3);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.asympta-information-journey__place {
+  position: absolute;
+  top: 5px;
+  z-index: 1;
+  display: grid;
+  width: 76px;
+  justify-items: center;
+  gap: 2px;
+  color: rgba(67, 69, 61, 0.63);
+}
+
+.asympta-information-journey__place b {
+  width: 100%;
+  overflow: hidden;
+  font-size: 8px;
+  font-weight: 620;
+  line-height: 1.15;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.asympta-information-journey__place--home { left: -12px; }
+.asympta-information-journey__place--source { right: -12px; }
+
+.asympta-information-journey__place--source::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 21px;
+  height: 21px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(72, 106, 105, 0.12);
+  border-radius: 50%;
+}
+
+.asympta-information-journey__traveller {
+  position: absolute;
+  top: 0;
+  left: 42px;
+  z-index: 2;
+  display: block;
+  width: 28px;
+  height: 28px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 3px 5px rgba(64, 58, 47, 0.13));
+}
+
+.asympta-information-journey__traveller .asympta-animal-portrait {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(73, 93, 86, 0.14);
+  border-radius: 50%;
+  background: #f8f3e7;
+}
+
+.asympta-information-journey[data-phase="departing"] .asympta-information-journey__traveller {
+  animation: asympta-information-outbound 700ms cubic-bezier(0.34, 0.68, 0.37, 1) forwards;
+}
+
+.asympta-information-journey[data-phase="gathering"] .asympta-information-journey__traveller {
+  left: calc(100% - 42px);
+}
+
+.asympta-information-journey[data-phase="gathering"] .asympta-information-journey__place--source::before {
+  animation: asympta-information-signal 1.45s ease-out infinite;
+}
+
+.asympta-information-journey[data-phase="returning"] .asympta-information-journey__traveller {
+  animation: asympta-information-return 680ms cubic-bezier(0.34, 0.68, 0.37, 1) forwards;
+}
+
+.asympta-information-journey[data-phase="delivered"] .asympta-information-journey__route > svg path,
+.asympta-information-journey[data-phase="waiting"] .asympta-information-journey__route > svg path {
+  stroke: rgba(79, 119, 91, 0.42);
+}
+
+.asympta-information-journey[data-phase="failed"] .asympta-information-journey__route > svg path {
+  stroke: rgba(142, 88, 67, 0.32);
+}
+
+@keyframes asympta-information-outbound {
+  from { left: 42px; }
+  to { left: calc(100% - 42px); }
+}
+
+@keyframes asympta-information-return {
+  from { left: calc(100% - 42px); }
+  to { left: 42px; }
+}
+
+@keyframes asympta-information-signal {
+  0% { opacity: 0.7; transform: translateX(-50%) scale(0.85); }
+  70%, 100% { opacity: 0; transform: translateX(-50%) scale(1.5); }
+}
+
+.asympta-intent-result {
+  width: calc(100% - 22px);
+  max-height: min(36svh, 236px);
+  margin: 0 auto 8px;
+  padding: 14px 16px 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #423d35;
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, 0.22), transparent 36%),
+    rgba(250, 247, 239, 0.96);
+  border: 1px solid rgba(79, 71, 58, 0.1);
+  border-radius: 17px;
+  box-shadow: 0 10px 34px rgba(70, 60, 45, 0.1);
+  backdrop-filter: blur(18px) saturate(0.88);
+  -webkit-backdrop-filter: blur(18px) saturate(0.88);
+  pointer-events: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(76, 70, 61, 0.25) transparent;
+}
+
+.asympta-intent-result__goal {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 9px;
+}
+
+.asympta-intent-result__goal > span,
+.asympta-intent-result__meta,
+.asympta-intent-result__action small {
+  color: rgba(67, 61, 52, 0.56);
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+}
+
+.asympta-intent-result__goal > span {
+  text-transform: uppercase;
+}
+
+.asympta-intent-result__goal > strong {
+  overflow: hidden;
+  color: #38342e;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.asympta-intent-result__summary,
+.asympta-intent-result__answer,
+.asympta-intent-result__action p {
+  margin: 0;
+}
+
+.asympta-intent-result__summary {
+  margin-top: 5px;
+  color: rgba(64, 58, 49, 0.66);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.asympta-intent-result__answer {
+  margin-top: 9px;
+  color: #454037;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.asympta-intent-result__action {
+  margin-top: 10px;
+  padding: 10px 0 0 13px;
+  border-top: 1px solid rgba(142, 103, 49, 0.14);
+  border-left: 2px solid rgba(164, 116, 47, 0.48);
+}
+
+.asympta-intent-result__action > strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  color: #72542d;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.asympta-intent-result__action p {
+  color: rgba(70, 60, 47, 0.78);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.asympta-intent-result__action p + p {
+  margin-top: 3px;
+}
+
+.asympta-intent-result__action p > span {
+  font-weight: 650;
+}
+
+.asympta-intent-result__action small {
+  display: block;
+  margin-top: 6px;
+}
+
+.asympta-intent-result__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(82, 74, 62, 0.07);
+}
+
+.asympta-intent-result__meta nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+}
+
+.asympta-intent-result__meta a {
+  display: inline-flex;
+  max-width: 180px;
+  align-items: center;
+  gap: 3px;
+  overflow: hidden;
+  color: #486a69;
+  text-decoration-color: rgba(72, 106, 105, 0.28);
+  text-underline-offset: 2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.asympta-intent-result__meta a:hover {
+  color: #315958;
+  text-decoration-color: currentColor;
+}
+
+.asympta-intent-error {
+  display: flex;
+  width: calc(100% - 22px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 auto 8px;
+  padding: 8px 9px 8px 12px;
+  color: #704a3f;
+  background: rgba(252, 244, 233, 0.96);
+  border: 1px solid rgba(139, 83, 62, 0.13);
+  border-radius: 13px;
+  box-shadow: 0 7px 22px rgba(79, 57, 43, 0.07);
+  pointer-events: auto;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.asympta-intent-error > span {
+  min-width: 0;
+}
+
+.asympta-intent-error button {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  color: #68493e;
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(113, 72, 57, 0.17);
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+.asympta-intent-turnstile {
+  width: min(300px, 100%);
+  min-height: 0;
+  margin: 0 auto;
+  pointer-events: auto;
+  line-height: 0;
+}
+
+.asympta-intent-turnstile:empty {
+  display: none;
+}
+
+.asympta-intent-turnstile:not(:empty) {
+  margin-bottom: 7px;
+}
+
+.asympta-intent-presence {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: calc(100% - 22px);
+  margin: 0 0 7px 12px;
+  padding: 4px 9px 4px 5px;
+  color: rgba(65, 60, 52, 0.78);
+  background: rgba(250, 247, 239, 0.88);
+  border: 1px solid rgba(85, 77, 65, 0.08);
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(73, 64, 50, 0.07);
+  backdrop-filter: blur(14px) saturate(0.9);
+  -webkit-backdrop-filter: blur(14px) saturate(0.9);
+  pointer-events: none;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.asympta-intent-presence > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.asympta-intent-presence > i {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: rgba(100, 95, 85, 0.23);
+}
+
+.asympta-intent-presence > i.is-connected {
+  background: rgba(83, 126, 92, 0.72);
+}
+
+.asympta-intent-avatar {
+  width: 25px !important;
+  height: 25px !important;
+  flex: 0 0 25px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.asympta-intent-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38px;
+  align-items: end;
+  gap: 7px;
+  padding: 7px 7px 7px 15px;
+  border: 1px solid rgba(79, 71, 58, 0.11);
+  border-radius: 23px;
+  background: rgba(250, 247, 239, 0.95);
+  box-shadow:
+    0 13px 42px rgba(70, 60, 45, 0.11),
+    inset 0 1px rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(0.88);
+  -webkit-backdrop-filter: blur(22px) saturate(0.88);
+  pointer-events: auto;
+}
+
+.asympta-intent-composer textarea {
+  min-width: 0;
+  min-height: 38px;
+  max-height: 116px;
+  resize: none;
+  border: 0;
+  outline: 0;
+  padding: 9px 2px 8px;
+  overflow-y: auto;
+  color: #403b34;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.asympta-intent-composer textarea::placeholder {
+  color: rgba(70, 65, 56, 0.43);
+}
+
+.asympta-intent-composer button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  color: #fbf8f0;
+  background: #4d4942;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 130ms ease, opacity 130ms ease, background 130ms ease;
+}
+
+.asympta-intent-composer button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #3f3b35;
+}
+
+.asympta-intent-composer button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.asympta-intent-composer textarea:focus-visible,
+.asympta-intent-composer button:focus-visible,
+.asympta-intent-error button:focus-visible,
+.asympta-intent-result__meta a:focus-visible {
+  outline: 2px solid rgba(61, 100, 99, 0.72);
+  outline-offset: 2px;
+}
+
+.asympta-intent-spinner {
+  animation: asympta-intent-spin 0.9s linear infinite;
+}
+
+@keyframes asympta-intent-spin {
+  to { transform: rotate(360deg); }
+}
+
+.asympta-protocol-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: 190px;
+  transform: translateX(-50%) translateY(3px);
+  padding: 5px 8px;
+  border: 1px solid rgba(75, 68, 57, 0.1);
+  border-radius: 10px;
+  color: #49433a;
+  background: rgba(251, 248, 239, 0.96);
+  box-shadow: 0 5px 17px rgba(72, 61, 45, 0.09);
+  opacity: 0;
+  pointer-events: none;
+  font-size: 10px;
+  line-height: 1.25;
+  text-align: center;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.animal-map-marker.is-protocol-active .asympta-protocol-bubble {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.animal-map-marker.is-protocol-active .animal-map-marker__face {
+  transform: translateY(-1px) scale(1.045);
+}
+
+/* Protocol details remain available to qualification/debug code, but the human
+   product stays a living map plus natural-language intention surface. */
+.atlas-menu-panel .atlas-status-stack,
+.atlas-menu-panel .atlas-tool-actions,
+.atlas-menu-panel .atlas-webmcp-inspector,
+.atlas-menu-panel .atlas-workflows,
+.atlas-menu-panel .atlas-progress-block,
+.atlas-workflow-guide {
+  display: none !important;
+}
+
+.atlas-menu-panel {
+  min-height: 0 !important;
+}
+
+@media (max-width: 700px) {
+  .asympta-intent-shell {
+    width: calc(100vw - 18px);
+    bottom: max(10px, calc(env(safe-area-inset-bottom) + 7px));
+  }
+
+  .asympta-intent-presence {
+    margin-left: 8px;
+    font-size: 10.5px;
+  }
+
+  .asympta-intent-result,
+  .asympta-intent-error,
+  .asympta-information-journey {
+    width: calc(100% - 12px);
+  }
+
+  .asympta-information-journey {
+    padding-inline: 10px;
+  }
+
+  .asympta-information-journey > header > strong {
+    font-size: 9.5px;
+  }
+
+  .asympta-intent-result {
+    padding: 12px 13px 11px;
+  }
+
+  .asympta-intent-composer {
+    padding-left: 12px;
+    border-radius: 21px;
+  }
+
+  .asympta-intent-composer textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-height: 430px) and (orientation: landscape) {
+  .asympta-intent-shell {
+    bottom: max(6px, calc(env(safe-area-inset-bottom) + 4px));
+    width: min(720px, calc(100vw - 14px));
+    max-height: calc(100svh - 12px);
+  }
+
+  .asympta-intent-result {
+    max-height: min(32svh, 104px);
+    margin-bottom: 5px;
+    padding: 9px 12px;
+  }
+
+  .asympta-intent-result__summary,
+  .asympta-intent-result__answer {
+    margin-top: 5px;
+  }
+
+  .asympta-intent-result__meta {
+    margin-top: 6px;
+    padding-top: 5px;
+  }
+
+  .asympta-intent-error {
+    margin-bottom: 5px;
+    padding-block: 6px;
+  }
+
+  .asympta-information-journey {
+    margin-bottom: 5px;
+    padding-block: 5px 3px;
+  }
+
+  .asympta-information-journey__route {
+    height: 29px;
+    margin-top: 0;
+  }
+
+  .asympta-information-journey__place b {
+    display: none;
+  }
+
+  .asympta-information-journey__traveller {
+    top: -1px;
+  }
+
+  .asympta-intent-presence {
+    margin-bottom: 4px;
+  }
+
+  .asympta-intent-composer {
+    grid-template-columns: minmax(0, 1fr) 34px;
+    padding-block: 5px;
+  }
+
+  .asympta-intent-composer textarea {
+    min-height: 34px;
+    max-height: 68px;
+    padding-block: 7px;
+  }
+
+  .asympta-intent-composer button {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asympta-intent-spinner { animation-duration: 1.8s; }
+  .asympta-information-journey[data-phase="departing"] .asympta-information-journey__traveller,
+  .asympta-information-journey[data-phase="gathering"] .asympta-information-journey__traveller {
+    left: calc(100% - 42px);
+    animation: none;
+  }
+  .asympta-information-journey[data-phase="returning"] .asympta-information-journey__traveller {
+    left: 42px;
+    animation: none;
+  }
+  .asympta-information-journey[data-phase="gathering"] .asympta-information-journey__place--source::before {
+    animation: none;
+  }
+  .asympta-intent-composer button,
+  .asympta-protocol-bubble,
+  .asympta-intent-result__meta a,
+  .asympta-intent-error button { transition: none; }
+}

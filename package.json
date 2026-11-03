@@ -1,0 +1,65 @@
+{
+  "name": "asympta-world",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Archived September 2026 Asympta World video demo: interactive paper-map coordination workspace.",
+  "homepage": "https://www.youtube.com/watch?v=uzYoORvLZhA", 
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/okok147/asympta-world-demo-vercel.git"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "install:ci": "bash scripts/install-ci.sh",
+    "dev": "next dev", 
+    "build": "next build", 
+    "build:pages": "ASYMPTA_PAGES_BUILD=1 bash scripts/build-verified.sh",
+    "export:pages": "npm run build:pages && ASYMPTA_PAGES_BUILD=1 node --experimental-loader ./scripts/cloudflare-node-loader.mjs scripts/export-pages.mjs",
+    "start": "next start", 
+    "test": "npm run build && npm run test:all",
+    "test:all": "node --experimental-loader ./scripts/cloudflare-node-loader.mjs --test tests/*.test.mjs",
+    "test:engine": "node --experimental-loader ./scripts/cloudflare-node-loader.mjs --test tests/atlas-simulation.test.mjs tests/workflow-expansion.test.mjs tests/workflow-continuation.test.mjs tests/marketplace-process-contract.test.mjs tests/camera-block-activity.test.mjs tests/camera-follow-control.test.mjs tests/top-panel-layering.test.mjs tests/safe-automation-controls.test.mjs tests/job-mode-escalation.test.mjs tests/calm-ui.test.mjs tests/economy-simulation.test.mjs tests/global-world.test.mjs tests/living-world-engine.test.mjs tests/living-world-product.test.mjs tests/webmcp-contract.test.mjs tests/agent-runtime.test.mjs tests/agentic-world-runtime.test.mjs tests/canonical-world-integration.test.mjs tests/agent-message-bridge.test.mjs tests/animal-world-cooperation.test.mjs tests/asympta-protocol-runtime.test.mjs tests/marketplace-intent-runtime.test.mjs tests/pay-on-delivery-continuation.test.mjs tests/marketplace-payment-boundary.test.mjs tests/marketplace-profile.test.mjs tests/marketplace-intent-ownership.test.mjs tests/task-readiness-protocol.test.mjs tests/concrete-marketplace-item-routing.test.mjs tests/adaptive-interaction.test.mjs tests/automatic-clarification-options.test.mjs tests/task-kernel.test.mjs tests/universal-task-protocol.test.mjs tests/universal-benchmark.test.mjs tests/unsafe-proposal-recovery.test.mjs tests/workflow-runtime-reset.test.mjs",
+    "test:webmcp": "node --experimental-loader ./scripts/cloudflare-node-loader.mjs --test tests/webmcp-contract.test.mjs tests/agent-message-bridge.test.mjs tests/asympta-protocol-runtime.test.mjs",
+    "test:agent-runtime": "node --experimental-loader ./scripts/cloudflare-node-loader.mjs --test tests/agent-runtime.test.mjs tests/asympta-protocol-runtime.test.mjs",
+    "test:intent-agent": "node --test tests/asympta-public-agent-worker.test.mjs",
+    "test:task-kernel-worker": "node --test tests/asympta-task-kernel-worker.test.mjs",
+    "test:public-agent": "npm run test:intent-agent && npm run test:task-kernel-worker && node --test tests/public-agent-frontend.test.mjs tests/asympta-information-journey.test.mjs",
+    "test:rendered": "node --experimental-loader ./scripts/cloudflare-node-loader.mjs --test tests/rendered-html.test.mjs",
+    "deploy:intent-agent": "wrangler deploy --config cloudflare/intent-agent/wrangler.jsonc",
+    "deploy:task-kernel": "wrangler deploy --config cloudflare/task-kernel/wrangler.jsonc",
+    "typecheck": "tsc --noEmit",
+    "lint": "bash scripts/sites-env.sh -- eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern pages-dist"
+  },
+  "dependencies": {
+    "lucide-react": "^1.31.0",
+    "next": "16.3.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "three": "^0.185.1",
+    "p5": "^2.3.2",
+    "vgpu": "^0.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.54.1",
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "^0.185.4",
+    "@vitejs/plugin-react": "6.1.0",
+    "@vitejs/plugin-rsc": "0.5.34",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.3.3",
+    "react-server-dom-webpack": "19.2.8",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "vinext": "1.0.0-beta.8",
+    "vite": "8.2.2",
+    "wrangler": "4.127.0"
+  },
+  "type": "module",
+  "displayName": "Asympta World"
+}
